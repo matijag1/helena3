@@ -22,6 +22,13 @@ a{color:inherit}
 .btn[aria-disabled=true]{opacity:.55;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>document.documentElement.classList.add("kv-zatvoreno")</script>
+<style>/* Koverta od prvog trenutka: bez bljeska stranice ispod */
+html.kv-zatvoreno,html.kv-zatvoreno body{background:#fff!important;overflow:hidden;height:100%}
+html.kv-zatvoreno .wrap{opacity:0}
+#koverta{position:fixed;inset:0;z-index:1000;background:#fff}
+html.kv-zatvoreno #koverta .kv-omot,html.kv-zatvoreno #koverta .kv-pecat{opacity:0}
+</style>
 </head>
 <body>
 <div id="koverta" role="button" tabindex="0" aria-label="Otvorite pozivnicu">
@@ -501,9 +508,10 @@ html.kv-zatvoreno .wrap{opacity:0}
     const page = document.querySelector(".wrap");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) {
-      omot.animate([{ opacity: 0, transform: "translateY(22px) scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 1300, easing: OUT });
-      seal.animate([{ opacity: 0, transform: "translate(-50%,-44%) scale(.92)" }, { opacity: 1, transform: "translate(-50%,-44%) scale(1)" }], { duration: 900, delay: 450, easing: OUT, fill: "backwards" });
+      omot.animate([{ opacity: 0, transform: "translateY(22px) scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 1300, easing: OUT, fill: "both" });
+      seal.animate([{ opacity: 0, transform: "translate(-50%,-44%) scale(.92)" }, { opacity: 1, transform: "translate(-50%,-44%) scale(1)" }], { duration: 900, delay: 450, easing: OUT, fill: "both" });
     }
+    if (still) { omot.style.opacity = 1; seal.style.opacity = 1; }
     let done = false;
     const open = () => {
       if (done) return; done = true;
